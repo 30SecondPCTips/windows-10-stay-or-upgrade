@@ -263,6 +263,7 @@ if ($isAdmin) {
     try { $t = Get-Tpm; $tpmReady = [bool]($t.TpmPresent -and $t.TpmReady) } catch { }
 }
 $tpmOk = $(if ($tpm -eq 'Unknown') { $null } else { ($tpm -eq 'Found' -and $tpmVersion -eq '2.0' -and $tpmReady -ne $false) })
+
 # Windows' own Windows 11 check (the compatibility appraiser)
 $appraiser = $null
 $appraiserReasons = @()
